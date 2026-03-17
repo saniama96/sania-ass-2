@@ -1,0 +1,629 @@
+body {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* CLASSIC CHA CHAAN TENG TILE BACKGROUND */
+    background-color: #f7f7f7;
+    background-image: 
+        linear-gradient(45deg, #1b4d3e 25%, transparent 25%, transparent 75%, #1b4d3e 75%, #1b4d3e),
+        linear-gradient(45deg, #1b4d3e 25%, transparent 25%, transparent 75%, #1b4d3e 75%, #1b4d3e);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+}
+
+/* Vignette overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.6));
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* THE WOODEN CLIPBOARD - Refined to look like a Menu Board */
+#clipboard {
+    width: 95%;
+    max-width: 1000px; /* WIDER FOR SIDE-BY-SIDE LAYOUT */
+    background: #5d4037; /* Rich Dark Wood */
+    /* Wood Grain Texture */
+    background-image: 
+        repeating-linear-gradient(to right, transparent, transparent 5px, rgba(0,0,0,0.1) 5px, rgba(0,0,0,0.1) 6px),
+        repeating-linear-gradient(to bottom, transparent, transparent 40px, rgba(0,0,0,0.05) 40px, rgba(0,0,0,0.05) 80px);
+    padding: 15px;
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 15px 20px 40px rgba(0,0,0,0.5);
+    border: 5px solid #3e2723;
+    transform: rotate(-1deg);
+}
+
+/* THE SILVER METAL CLIP */
+#metal-clip {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 50px;
+    background: linear-gradient(135deg, #ddd, #999, #eee);
+    border-radius: 8px 8px 2px 2px;
+    border: 1px solid #666;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+#metal-clip::after {
+    content: '';
+    position: absolute;
+    top: 60%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 12px;
+    background: linear-gradient(to bottom, #444, #666);
+    border-radius: 20px;
+}
+
+/* THE PAPER NOTEPAD - Like an Order Pad */
+#paper {
+    background: #fffdf5; /* Off-white paper color */
+    border-radius: 4px;
+    box-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+    border-top: 10px solid #d32f2f; /* Red binding tape at top */
+    overflow: hidden;
+    position: relative;
+}
+
+/* Paper Lines  */
+#paper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 30px; bottom: 0;
+    border-left: 2px solid rgba(255,0,0,0.1); /* Red margin line */
+    pointer-events: none;
+    z-index: 0;
+} 
+
+header {
+    background: transparent;
+    color: #cc0000;
+    font-family: 'Caveat', cursive; /* Handwriting font */
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px 5px 20px;
+    font-size: 2rem;
+    border-bottom: 2px dashed #ccc;
+    align-items: center; /* Align items vertically */
+}
+
+#help-btn {
+    font-size: 1rem;
+    background: #fff;
+    border: 2px solid #cc0000;
+    color: #cc0000;
+    padding: 5px 12px;
+    border-radius: 20px; /* Pill shape */
+    font-family: 'Nunito', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    align-self: center;
+    transition: all 0.2s;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+    margin-left: 10px; /* Space from tips */
+}
+
+#help-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 5px 5px rgba(0,0,0,0.15);
+    background: #cc0000;
+    color: #fff;
+}
+
+
+#customer-area {
+    padding: 20px;
+    text-align: center;
+    margin: 15px;
+    border-radius: 12px;
+    
+    /* Green Leather Booth Effect */
+    background-color: #2e7d32;
+    background-image: linear-gradient(to bottom, #43a047, #1b5e20);
+    box-shadow: 
+        inset 0 0 30px rgba(0,0,0,0.5), /* Deep shadow inside */
+        0 4px 8px rgba(0,0,0,0.2);      /* Drop shadow outside */
+    
+    border: 4px solid #fff; /* White Photo Border */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Horizontal seam for the booth backrest */
+#customer-area::before {
+    content: '';
+    position: absolute;
+    top: 60%; left: 0; right: 0;
+    height: 2px;
+    background: rgba(0,0,0,0.3);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+#customer-avatar {
+    font-size: 6rem;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5));
+    position: relative;
+    z-index: 2; /* Sit in front of the seam */
+    transition: transform 0.2s;
+}
+
+#customer-avatar:hover {
+    transform: scale(1.1);
+}
+
+#listen-btn {
+    font-family: 'Nunito', sans-serif;
+    background: #e63946;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #900000;
+}
+
+#listen-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #900000;
+}
+
+#patience-bar-container {
+    width: 80%;
+    height: 15px;
+    background: #ddd;
+    margin: 15px auto 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #aaa;
+}
+
+#patience-bar {
+    width: 100%;
+    height: 100%;
+    background: #2a9d8f;
+    transition: width 0.1s linear, background 0.3s;
+}
+
+#kitchen-ticket {
+    padding: 15px 20px;
+}
+
+h3 {
+    font-family: 'Caveat', cursive;
+    color: #333;
+    font-size: 1.8rem;
+    text-align: center;
+    margin: 0 0 10px 0;
+}
+
+#ticket-slots {
+    display: flex;
+    gap: 10px;
+    min-height: 70px;
+    padding: 10px;
+    background: rgba(0,0,0,0.03);
+    border: 2px dashed #888;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+#submit-btn {
+    font-family: 'Nunito', sans-serif;
+    width: 100%;
+    padding: 15px;
+    background: #2a9d8f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #1b635a;
+}
+
+#submit-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #1b635a;
+}
+
+#feedback-msg {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-top: 10px;
+    min-height: 1.5em;
+    font-family: 'Caveat', cursive;
+}
+
+#game-workspace {
+    display: flex;
+    flex-wrap: wrap; /* Fallback for mobile */
+    gap: 20px;
+    padding: 20px;
+    align-items: flex-start;
+}
+
+#left-panel {
+    flex: 1; /* Takes remaining space */
+    min-width: 300px;
+}
+
+#right-panel {
+    flex: 0 0 450px; /* Fixed width for heavy menu */
+    max-width: 100%;
+}
+
+#vocab-deck {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    
+    /* CLASSIC MENU LOOK - SIDEBAR VERSION */
+    background-color: #fdfbf7;
+    border: 4px solid #d32f2f; /* Red border all around */
+    box-shadow: 
+        inset 0 0 20px rgba(0,0,0,0.05),
+        2px 2px 5px rgba(0,0,0,0.1);
+    
+    /* Menu Lines Pattern */
+    background-image: linear-gradient(#e5e5f7 1px, transparent 1px);
+    background-size: 100% 30px;
+    
+    justify-content: center;
+    max-height: 600px; /* Taller for sidebar */
+    overflow-y: auto; 
+    border-radius: 4px;
+}
+
+/* CARDS LOOK LIKE LITTLE MENU ITEMS */
+.card {
+    background: #fff; 
+    border: 2px solid #eee;
+    border-radius: 8px;
+    padding: 8px; /* Slightly tighter */
+    cursor: grab;
+    user-select: none;
+    text-align: center;
+    flex: 1 1 calc(33% - 15px); /* 3 per row in sidebar */
+    min-width: 100px;
+    box-shadow: 2px 3px 5px rgba(0,0,0,0.1);
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-size: 0.9rem; /* Slightly smaller text */
+    overflow: hidden;
+}
+
+/* TYPE BASED COLORS - REFINED (Subtle & Elegant) */
+.card.drink {
+    border-left: 5px solid #00bcd4; /* Cyan */
+    background: #f0fdff; /* Very faint cyan tint */
+    color: #333;
+}
+
+.card.snack {
+    border-left: 5px solid #ff9800; /* Orange */
+    background: #fffaf0; /* Very faint orange tint */
+    color: #333;
+}
+
+.card.main {
+    border-left: 5px solid #f44336; /* Red */
+    background: #fff5f5; /* Very faint red tint */
+    color: #333;
+}
+
+.card.dimsum {
+    border-left: 5px solid #9c27b0; /* Purple */
+    background: #fbf5fc; /* Very faint purple tint */
+    color: #333;
+}
+
+/* Remove top strip, use left border for cleaner look */
+.card::after {
+    display: none; 
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.15);
+    z-index: 10;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.card:active {
+    transform: scale(0.98);
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    cursor: grabbing;
+}
+
+/* Steam Effect container - positioned relative to card */
+.steam-container {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 30px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+/* Show steam on hover */
+.card:hover .steam-container {
+    opacity: 1;
+}
+
+.steam {
+    position: absolute;
+    bottom: 0px;
+    width: 6px;
+    height: 10px;
+    background: rgba(200, 200, 200, 0.6);
+    border-radius: 50%;
+    animation: rise 1.5s infinite ease-out;
+    filter: blur(2px);
+}
+
+.steam:nth-child(1) { left: 0px; animation-delay: 0s; }
+.steam:nth-child(2) { left: 10px; animation-delay: 0.5s; height: 15px; }
+.steam:nth-child(3) { left: 20px; animation-delay: 1s; }
+
+@keyframes rise {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    50% { opacity: 0.6; }
+    100% { transform: translateY(-25px) scale(2.5); opacity: 0; }
+}
+
+.card .jyutping { font-size: 0.8rem; color: #cc0000; margin-bottom: 5px;}
+.card .trad { font-size: 1.8rem; margin: 0; color: #111; font-weight: bold;}
+.card .eng { font-size: 0.8rem; color: #555; font-family: 'Caveat', cursive; font-size: 1.2rem; }
+
+/* Image Container Styles */
+.card-image-container {
+    width: 100%;
+    height: 80px; /* Fixed height for consistency */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 5px;
+    background: #fff;
+    border-radius: 4px;
+}
+
+.card-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Keeps aspect ratio */
+    display: block;
+}
+
+/* Fallback (if image fails to load, text shows) */
+.card-image-container img::before {
+    content: "No Image";
+    display: block;
+    text-align: center;
+}
+
+/* ... (Previous Animations) ... */
+/* Animations for Juice */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.4s ease-in-out;
+    border-color: #d9534f !important;
+    background: rgba(217, 83, 79, 0.1) !important;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.pop {
+    animation: pop 0.3s ease-in-out;
+    display: inline-block;
+}
+
+/* GAME OVER MODAL STYLES */
+.modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85); /* Slightly darker */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background: #fffdf5;
+    padding: 40px;
+    border-radius: 4px;
+    text-align: center;
+    max-width: 450px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    position: relative;
+    border: 8px double #333;
+}
+
+/* Winning State */
+.modal-win .modal-content {
+    border-color: #ffd700; /* Gold */
+    background: #fff;
+    box-shadow: 0 0 60px rgba(255, 215, 0, 0.4);
+}
+
+.modal-win #modal-title {
+    color: #ffd700;
+    text-shadow: 2px 2px 0 #333;
+    font-family: 'Times New Roman', serif;
+    letter-spacing: 2px;
+}
+
+/* Losing State */
+.modal-lose .modal-content {
+    border: 4px dashed #d32f2f;
+    background: #ffebee;
+    transform: rotate(2deg);
+}
+
+.modal-lose #modal-title {
+    color: #d32f2f;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    border: 4px solid #d32f2f;
+    display: inline-block;
+    padding: 10px 20px;
+    transform: rotate(-10deg);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+#modal-title {
+    font-size: 3rem;
+    margin: 0 0 10px 0;
+}
+
+#modal-icon {
+    font-size: 5rem;
+    margin: 20px 0;
+}
+
+#modal-message {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: #555;
+    font-family: 'Caveat', cursive;
+}
+
+.final-score {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+    padding: 15px;
+    border-top: 2px dotted #aaa;
+    border-bottom: 2px dotted #aaa;
+}
+
+#restart-btn {
+    background: #333;
+    color: #fff;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    border-radius: 5px;
+    transition: transform 0.2s;
+}
+
+#restart-btn:hover {
+    transform: scale(1.05);
+}
+
+.modal-win #restart-btn { background: #2a9d8f; }
+.modal-lose #restart-btn { background: #d32f2f; }
+
+/* TUTORIAL OVERLAY STYLES */
+#tutorial-overlay {
+    display: flex; /* Always flex initially */
+}
+#tutorial-overlay.hidden {
+    display: none !important;
+}
+
+.tutorial-content {
+    background: #f1f8e9; /* Light green like old HK menus */
+    border: 5px solid #2e7d32;
+    padding: 30px;
+    text-align: center;
+    max-width: 550px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    border-radius: 12px;
+}
+
+.tutorial-content h2 {
+    color: #1b5e20;
+    font-family: 'Caveat', cursive;
+    font-size: 2.5rem;
+    margin-top: 0;
+}
+
+.tutorial-step {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.step-icon {
+    font-size: 2.2rem;
+    margin-right: 15px;
+    min-width: 50px;
+    text-align: center;
+}
+
+.tutorial-content p {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #444;
+}
+
+#start-game-btn {
+    background: #e65100; /* Bright Orange */
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    margin-top: 20px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #bf360c;
+    transition: transform 0.1s;
+}
+
+#start-game-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #bf360c;
+}
